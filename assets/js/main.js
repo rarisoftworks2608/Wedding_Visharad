@@ -91,6 +91,14 @@
         }
         btn.addEventListener('click', function(){ set(!menu.classList.contains('is-open')); });
         menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+        menu.querySelectorAll('.mmenu__toggle').forEach(function(t){
+            var g = t.closest('.mmenu__group');
+            t.addEventListener('click', function(){
+                var x = !g.classList.contains('is-expanded');
+                g.classList.toggle('is-expanded', x);
+                t.setAttribute('aria-expanded', x ? 'true' : 'false');
+            });
+        });
         document.addEventListener('keydown', function(e){ if(e.key === 'Escape') set(false); });
     }
 

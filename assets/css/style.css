@@ -382,7 +382,7 @@ body.menu-open .hdr .logo-dark{ opacity: 0; }
     position: fixed; inset: 0; z-index: 880;
     background: var(--noir);
     display: grid; grid-template-rows: 1fr auto;
-    padding: 120px 32px 40px;
+    padding: clamp(84px, 13vh, 116px) 28px clamp(24px, 4vh, 40px);
     clip-path: circle(0% at calc(100% - 50px) 50px);
     visibility: hidden;
     transition: clip-path .9s var(--ease-out), visibility 0s .9s;
@@ -391,16 +391,27 @@ body.menu-open .hdr .logo-dark{ opacity: 0; }
 .mmenu::before{ content: ''; position: absolute; inset: 0; opacity: .18; background: url('../images/hero/henna-hands.jpg') center/cover; }
 .mmenu::after{ content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,1,13,.4), rgba(30,1,13,.95)); }
 .mmenu.is-open{ clip-path: circle(150% at calc(100% - 50px) 50px); visibility: visible; transition: clip-path .9s var(--ease-out), visibility 0s; }
-.mmenu__links{ position: relative; z-index: 1; align-self: center; text-align: center; }
-.mmenu__links li{ overflow: hidden; }
-.mmenu__links a{
-    display: inline-block; padding: 6px 0;
-    font-family: var(--f-display); font-size: clamp(2.2rem, 8vw, 3.2rem); color: #fff; font-weight: 500;
+.mmenu__links{ position: relative; z-index: 1; align-self: center; justify-self: center; width: 100%; max-width: 440px; text-align: left; }
+.mmenu__links > li{ overflow: hidden; border-bottom: 1px solid rgba(227,199,143,.16); }
+.mmenu__links > li > a, .mmenu__toggle{
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%;
+    padding: clamp(9px, 1.7vh, 15px) 2px; background: none; border: 0; cursor: pointer; text-align: left;
+    font-family: var(--f-display); font-weight: 500; font-size: clamp(1.5rem, min(7vw, 4.3vh), 2.15rem); line-height: 1.2; color: #fff;
     transform: translateY(110%); transition: transform .8s var(--ease-out), color .3s;
 }
-.mmenu__links a.is-active{ font-style: italic; color: var(--gold-light); }
-.mmenu.is-open .mmenu__links a{ transform: none; transition-delay: calc(.25s + var(--i) * .07s); }
-.mmenu__foot{ position: relative; z-index: 1; text-align: center; display: grid; gap: 18px; justify-items: center; }
+.mmenu__links > li > a::after{ content: ''; flex: none; width: 7px; height: 7px; margin-right: 6px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); opacity: .5; }
+.mmenu__toggle::after{ content: ''; flex: none; width: 7px; height: 7px; margin-right: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-3px) rotate(45deg); opacity: .7; transition: transform .4s var(--ease); }
+.mmenu__group.is-expanded .mmenu__toggle::after{ transform: translateY(2px) rotate(-135deg); }
+.mmenu__links > li > a.is-active, .mmenu__toggle.is-active{ font-style: italic; color: var(--gold-light); }
+.mmenu.is-open .mmenu__links > li > a, .mmenu.is-open .mmenu__toggle{ transform: none; transition-delay: calc(.25s + var(--i) * .07s); }
+.mmenu__subwrap{ display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out); }
+.mmenu__group.is-expanded .mmenu__subwrap{ grid-template-rows: 1fr; }
+.mmenu__subs{ min-height: 0; overflow: hidden; }
+.mmenu__subs li:last-child{ padding-bottom: 12px; }
+.mmenu__sub{ display: flex; align-items: center; gap: 14px; padding: 9px 4px; font-family: var(--f-accent); font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.82); transition: color .3s; }
+.mmenu__sub::before{ content: ''; flex: none; width: 5px; height: 5px; background: var(--gold-light); transform: rotate(45deg); opacity: .75; }
+.mmenu__sub.is-active, .mmenu__sub:hover{ color: var(--gold-light); }
+.mmenu__foot{ position: relative; z-index: 1; text-align: center; display: grid; gap: 16px; justify-items: center; padding-top: 28px; }
 .mmenu__foot a.tel{ color: var(--on-dark); letter-spacing: .12em; font-size: 15px; }
 
 /* ---------------------------------------------------------------- shared image overlay (legible text on photos) */
@@ -807,8 +818,17 @@ body.menu-open .hdr .logo-dark{ opacity: 0; }
 .philo p.body{ margin: 28px auto 0; max-width: 660px; color: var(--on-dark-2); font-size: var(--fs-lead); }
 .philo p.body + p.body{ margin-top: 16px; }
 .philo__title{ margin-top: 46px; font-family: var(--f-display); font-weight: 500; font-size: var(--fs-h2); line-height: 1.38; color: #fff; }
-.philo__word--deva, .philo__watermark{ font-family: 'Tiro Devanagari Sanskrit', var(--f-display); font-style: normal; }
-.philo__word--deva{ line-height: 1.4; }
+.philo__word--deva, .philo__watermark, .shloka__deva{ font-family: 'Tiro Devanagari Sanskrit', 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Serif Devanagari', 'Mangal', serif; font-style: normal; }
+/* Devanagari uses a solid colour: gradient-clipped text can render blank in some mobile/in-app browsers */
+.philo__word--deva{ line-height: 1.4; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--gold-light); }
+.philo .philo__watermark{ color: rgba(194,155,87,.1); }
+
+/* Sanskrit verse (shloka) */
+.philo .shloka{ margin: 56px auto 0; max-width: 720px; padding-top: 44px; border-top: 1px solid rgba(227,199,143,.22); text-align: center; }
+.shloka__deva{ display: block; font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.55; color: var(--gold-light); }
+.shloka__roman{ display: block; margin-top: 10px; font-family: var(--f-display); font-style: italic; font-size: 1.3rem; color: var(--on-dark); }
+.shloka__meaning{ display: block; margin-top: 14px; font-family: var(--f-display); font-size: var(--fs-quote); line-height: 1.4; color: #fff; }
+.shloka__src{ display: block; margin-top: 14px; font-style: normal; font-family: var(--f-accent); font-size: var(--fs-micro); letter-spacing: .26em; text-transform: uppercase; color: var(--on-dark-2); }
 
 /* process timeline */
 .process{ position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
@@ -1190,11 +1210,6 @@ p{ text-wrap: pretty; }
 .nav-drop__menu li + li a{ margin: 0 -18px; }
 
 /* mobile menu: Portfolio group */
-.mmenu__group{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 14px; padding: 8px 0 4px; }
-.mmenu__label{ flex-basis: 100%; display: block; font-family: var(--f-accent); font-size: var(--fs-micro); letter-spacing: .32em; text-transform: uppercase; color: var(--gold-light); transform: translateY(110%); transition: transform .8s var(--ease-out); }
-.mmenu.is-open .mmenu__label{ transform: none; transition-delay: calc(.25s + var(--i) * .07s); }
-.mmenu__links a.mmenu__sub{ font-size: clamp(1.7rem, 6vw, 2.3rem); font-style: italic; }
-.mmenu__dot{ width: 5px; height: 5px; background: var(--gold-light); transform: rotate(45deg); opacity: .7; }
 
 
 /* masonry (gallery + case studies) */

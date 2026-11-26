@@ -216,9 +216,15 @@
         <li><a href="index.html" style="--i:0">Home</a></li>
         <li><a href="about.html" style="--i:1">About</a></li>
         <li><a href="services.html" style="--i:2">Services</a></li>
-        <li class="mmenu__group"><span class="mmenu__label" style="--i:3">Our Work</span><a href="gallery.html" style="--i:3" class="mmenu__sub">Gallery</a><span class="mmenu__dot" aria-hidden="true"></span><a href="case-studies.html" style="--i:4" class="mmenu__sub is-active">Case Studies</a></li>
-        <li><a href="experiences.html" style="--i:5">Experiences</a></li>
-        <li><a href="contact.html" style="--i:6">Contact</a></li>
+        <li class="mmenu__group is-expanded">
+            <button type="button" class="mmenu__toggle is-active" style="--i:3" aria-expanded="true" aria-controls="mm-work">Our Work</button>
+            <div class="mmenu__subwrap" id="mm-work"><ul class="mmenu__subs">
+                <li><a href="gallery.html" class="mmenu__sub">Gallery</a></li>
+                <li><a href="case-studies.html" class="mmenu__sub is-active" aria-current="page">Case Studies</a></li>
+            </ul></div>
+        </li>
+        <li><a href="experiences.html" style="--i:4">Experiences</a></li>
+        <li><a href="contact.html" style="--i:5">Contact</a></li>
     </ul>
     <div class="mmenu__foot">
         <a class="btn btn--gold" href="https://wa.me/919112774665" target="_blank" rel="noopener">WhatsApp Us</a>

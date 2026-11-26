@@ -204,11 +204,17 @@
 <div class="mmenu">
     <ul class="mmenu__links">
         <li><a href="index.html" style="--i:0">Home</a></li>
-        <li><a href="about.html" style="--i:1" class="is-active">About</a></li>
+        <li><a href="about.html" style="--i:1" class="is-active" aria-current="page">About</a></li>
         <li><a href="services.html" style="--i:2">Services</a></li>
-        <li class="mmenu__group"><span class="mmenu__label" style="--i:3">Our Work</span><a href="gallery.html" style="--i:3" class="mmenu__sub">Gallery</a><span class="mmenu__dot" aria-hidden="true"></span><a href="case-studies.html" style="--i:4" class="mmenu__sub">Case Studies</a></li>
-        <li><a href="experiences.html" style="--i:5">Experiences</a></li>
-        <li><a href="contact.html" style="--i:6">Contact</a></li>
+        <li class="mmenu__group">
+            <button type="button" class="mmenu__toggle" style="--i:3" aria-expanded="false" aria-controls="mm-work">Our Work</button>
+            <div class="mmenu__subwrap" id="mm-work"><ul class="mmenu__subs">
+                <li><a href="gallery.html" class="mmenu__sub">Gallery</a></li>
+                <li><a href="case-studies.html" class="mmenu__sub">Case Studies</a></li>
+            </ul></div>
+        </li>
+        <li><a href="experiences.html" style="--i:4">Experiences</a></li>
+        <li><a href="contact.html" style="--i:5">Contact</a></li>
     </ul>
     <div class="mmenu__foot">
         <a class="btn btn--gold" href="https://wa.me/919112774665" target="_blank" rel="noopener">WhatsApp Us</a>
@@ -281,7 +287,7 @@
 <section class="sec sec--noir philo">
     <span class="philo__watermark" lang="sa" aria-hidden="true">विशारद</span>
     <div class="wrap philo__inner">
-        <span class="label rv">The Meaning of Visharad</span>
+        <span class="label rv">Our Philosophy</span>
         <span class="philo__word philo__word--deva rv" lang="sa">विशारद</span>
         <span class="philo__def rv">Mastery. Expertise. Excellence.</span>
         <h2 class="philo__title rv" data-split>A Name That Represents Our Way of Working.</h2>
@@ -290,6 +296,12 @@
         <p class="body rv">It is the ability to recognise what matters, anticipate what is needed, and bring every detail together with purpose.</p>
         <p class="body rv">A remarkable wedding is not created by individual elements alone. It emerges when every decision, every experience, and every detail works in harmony.</p>
         <p class="body rv">That is what Visharad means to us: the mastery of bringing extraordinary celebrations to life.</p>
+        <blockquote class="shloka rv" lang="sa">
+            <span class="shloka__deva">योगः कर्मसु कौशलम्</span>
+            <span class="shloka__roman" lang="sa-Latn">Yogaḥ karmasu kauśalam</span>
+            <span class="shloka__meaning" lang="en">&ldquo;Excellence in action is the highest discipline.&rdquo;</span>
+            <cite class="shloka__src" lang="en">Bhagavad Gita &middot; 2.50</cite>
+        </blockquote>
     </div>
 </section>
 
