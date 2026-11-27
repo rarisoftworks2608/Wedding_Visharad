@@ -39,6 +39,7 @@
     --f-display: 'Cormorant Garamond', 'Times New Roman', serif;
     --f-accent:  'Montserrat', 'Helvetica Neue', Arial, sans-serif;
     --f-script:  'Pinyon Script', cursive;
+    --f-deva:    'Tiro Devanagari Sanskrit', 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Serif Devanagari', 'Mangal', serif;
     --f-body:    'Montserrat', 'Helvetica Neue', Arial, sans-serif;
 
     /* rhythm */
@@ -454,6 +455,66 @@ body.menu-open .hdr .logo-dark{ opacity: 0; }
 .hero__slide.is-active{ opacity: 1; }
 .hero__slide.is-active img{ animation: heroZoom 9s linear forwards; }
 @keyframes heroZoom{ from{ transform: scale(1.12); } to{ transform: scale(1); } }
+/* home hero film */
+.hero__video{ position: absolute; inset: 0; }
+.hero__video video{ width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* film hero: only the film, its timed text, the CTAs and the player controls */
+.hero--film > .hero__shade{ background:
+    radial-gradient(ellipse 60% 42% at 50% 47%, rgba(18,8,10,.42) 0%, rgba(18,8,10,.16) 70%, rgba(18,8,10,0) 100%),
+    linear-gradient(180deg, rgba(18,8,10,.5) 0%, rgba(18,8,10,.08) 22%, rgba(18,8,10,.06) 58%, rgba(18,8,10,.62) 100%); }
+.hero__captions{ position: absolute; inset: 0; z-index: 3; pointer-events: none; display: grid; place-items: center; padding: 110px var(--gutter) clamp(190px, 26vh, 260px); text-align: center; }
+.hcap{ grid-area: 1 / 1; max-width: 900px; opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity .8s var(--ease), transform 1s var(--ease-out), filter .8s var(--ease); }
+.hcap.is-on{ opacity: 1; transform: none; filter: none; }
+.hcap__title{ font-family: var(--f-display); font-weight: 500; font-size: var(--fs-hero); line-height: 1.05; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.45), 0 4px 40px rgba(0,0,0,.55); }
+.hcap__title em{ display: block; font-style: italic; background: var(--gold-text-photo); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 4px rgba(0,0,0,.55)) drop-shadow(0 4px 24px rgba(0,0,0,.45)); }
+.hcap--brand img{ width: clamp(170px, 18vw, 250px); margin: 0 auto; filter: drop-shadow(0 4px 20px rgba(0,0,0,.6)); }
+.hcap--brand .hcap__title{ margin-top: 16px; font-size: clamp(1.7rem, 3vw, 2.6rem); }
+
+/* one row: player controls at the left, CTAs centred */
+.hero__bar{ position: absolute; left: 0; right: 0; bottom: clamp(84px, 14vh, 140px); z-index: 4; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 24px; }
+.hero__bar .btn-row{ grid-column: 2; grid-row: 1; }
+.hero__controls{ grid-column: 1; grid-row: 1; justify-self: start; display: flex; align-items: center; gap: 10px; }
+.hctl{ width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; cursor: pointer;
+    background: rgba(18,8,10,.35); border: 1px solid rgba(255,255,255,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: background .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease), transform .35s var(--ease); }
+.hctl:hover{ background: var(--gold); border-color: var(--gold); color: var(--noir); transform: translateY(-2px); }
+.hctl:focus-visible{ outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.hctl svg{ grid-area: 1 / 1; width: 19px; height: 19px; }
+.hctl .i-play, .hctl .i-sound{ display: none; }
+.hero--film.is-paused .hctl .i-pause{ display: none; }
+.hero--film.is-paused .hctl .i-play{ display: block; }
+.hero--film.has-sound .hctl .i-muted{ display: none; }
+.hero--film.has-sound .hctl .i-sound{ display: block; }
+/* sound blocked by the browser until the visitor interacts: the sound button becomes a gentle "Tap for sound" pill */
+.hctl__hint{ display: none; font-family: var(--f-accent); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
+.hero--film.sound-blocked [data-film="sound"]{ display: inline-flex; align-items: center; gap: 10px; width: auto; padding: 0 18px 0 14px; border-radius: 999px; border-color: rgba(227,199,143,.8); animation: soundNudge 2.4s var(--ease) infinite; }
+.hero--film.sound-blocked [data-film="sound"] .hctl__hint{ display: inline; }
+@keyframes soundNudge{ 0%, 100%{ box-shadow: 0 0 0 0 rgba(227,199,143,.5); } 60%{ box-shadow: 0 0 0 10px rgba(227,199,143,0); } }
+@media (prefers-reduced-motion: reduce){ .hero--film.sound-blocked [data-film="sound"]{ animation: none; } }
+/* small laptops: same row, the sound prompt stays a pulsing round button so nothing collides */
+@media (min-width: 1024px) and (max-width: 1099px){
+    .hero--film.sound-blocked [data-film="sound"]{ display: grid; width: 46px; padding: 0; }
+    .hero--film.sound-blocked [data-film="sound"] .hctl__hint{ display: none; }
+}
+/* tablets and phones: controls on their own centred row under the CTAs */
+@media (max-width: 1023px){
+    .hero__captions{ padding-bottom: clamp(250px, 32vh, 300px); }
+    .hero__bar{ display: flex; flex-direction: column; align-items: center; gap: 18px; bottom: clamp(44px, 6vh, 64px); }
+    .hero__bar .btn-row{ order: 1; }
+    .hero__controls{ order: 2; }
+}
+@media (max-width: 768px){
+    .hero--film > .hero__shade{ background:
+        radial-gradient(ellipse 95% 40% at 50% 44%, rgba(18,8,10,.42) 0%, rgba(18,8,10,.14) 100%),
+        linear-gradient(180deg, rgba(18,8,10,.55) 0%, rgba(18,8,10,.12) 24%, rgba(18,8,10,.12) 52%, rgba(18,8,10,.72) 100%); }
+    .hero__captions{ padding: 96px var(--gutter) 280px; }
+    .hero__bar{ bottom: 44px; }
+    .hero__bar .btn-row{ margin: 0 auto; }
+    .hero__bar .btn{ justify-content: center; }
+}
+
 
 .hero__content{
     position: relative; z-index: 3; height: 100%;
@@ -818,17 +879,47 @@ body.menu-open .hdr .logo-dark{ opacity: 0; }
 .philo p.body{ margin: 28px auto 0; max-width: 660px; color: var(--on-dark-2); font-size: var(--fs-lead); }
 .philo p.body + p.body{ margin-top: 16px; }
 .philo__title{ margin-top: 46px; font-family: var(--f-display); font-weight: 500; font-size: var(--fs-h2); line-height: 1.38; color: #fff; }
-.philo__word--deva, .philo__watermark, .shloka__deva{ font-family: 'Tiro Devanagari Sanskrit', 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Serif Devanagari', 'Mangal', serif; font-style: normal; }
+.philo__word--deva, .philo__watermark{ font-family: var(--f-deva); font-style: normal; }
 /* Devanagari uses a solid colour: gradient-clipped text can render blank in some mobile/in-app browsers */
 .philo__word--deva{ line-height: 1.4; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--gold-light); }
-.philo .philo__watermark{ color: rgba(194,155,87,.1); }
+.philo .philo__watermark{ color: rgba(194,155,87,.1); top: 22%; }
+.philo__inner--wide{ max-width: 1160px; }
+.philo__lead{ margin: 22px auto 0; max-width: 620px; color: var(--on-dark-2); font-size: var(--fs-lead); }
 
-/* Sanskrit verse (shloka) */
-.philo .shloka{ margin: 56px auto 0; max-width: 720px; padding-top: 44px; border-top: 1px solid rgba(227,199,143,.22); text-align: center; }
-.shloka__deva{ display: block; font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.55; color: var(--gold-light); }
-.shloka__roman{ display: block; margin-top: 10px; font-family: var(--f-display); font-style: italic; font-size: 1.3rem; color: var(--on-dark); }
-.shloka__meaning{ display: block; margin-top: 14px; font-family: var(--f-display); font-size: var(--fs-quote); line-height: 1.4; color: #fff; }
-.shloka__src{ display: block; margin-top: 14px; font-style: normal; font-family: var(--f-accent); font-size: var(--fs-micro); letter-spacing: .26em; text-transform: uppercase; color: var(--on-dark-2); }
+/* the seven words (about > philosophy) */
+.sutras{ list-style: none; padding: 0; margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(227,199,143,.18); border-left: 1px solid rgba(227,199,143,.18); text-align: center; }
+.sutra{ position: relative; padding: clamp(34px, 4vw, 48px) clamp(20px, 2.6vw, 36px) clamp(32px, 3.6vw, 44px); border-right: 1px solid rgba(227,199,143,.18); border-bottom: 1px solid rgba(227,199,143,.18); transition: background .6s var(--ease); }
+.sutra:hover{ background: rgba(194,155,87,.06); }
+.sutra__theme{ display: block; margin-bottom: 16px; font-family: var(--f-accent); font-size: var(--fs-micro); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+.sutra__deva{ display: block; font-family: var(--f-deva); font-size: clamp(1.75rem, 2.5vw, 2.2rem); line-height: 1.5; color: var(--gold-light); }
+.sutra__roman{ display: block; margin-top: 6px; font-family: var(--f-display); font-style: italic; font-size: 1.08rem; line-height: 1.4; color: rgba(255,255,255,.66); }
+.sutra__mean{ display: block; margin-top: 14px; font-family: var(--f-display); font-size: 1.32rem; line-height: 1.35; color: #fff; }
+.sutra p{ margin: 10px auto 0; max-width: 300px; font-size: var(--fs-small); line-height: 1.65; color: var(--on-dark-2); }
+@media (max-width: 900px){ .sutras{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px){ .sutras{ grid-template-columns: 1fr; } }
+
+/* ---------------------------------------------------------------- Sanskrit brand words (shared) */
+.deva, [lang="sa"]{ font-family: var(--f-deva); font-style: normal; letter-spacing: 0; text-transform: none; }
+/* Devanagari inside a heading: taller glyphs need a little more room inside the word-reveal mask */
+.title [lang="sa"], .title [lang="sa"] .w{ line-height: 1.32; }
+.title [lang="sa"]{ font-size: .9em; }
+
+/* word + meaning tag, e.g. above a service */
+.vword{ display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.shead:not(.shead--left) .vword, .cta .vword{ justify-content: center; }
+.vword b{ font-family: var(--f-deva); font-weight: 400; font-size: clamp(1.75rem, 2.5vw, 2.2rem); line-height: 1.3; color: var(--gold-deep); }
+.vword i{ font-style: normal; font-family: var(--f-accent); font-size: var(--fs-micro); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.sec--noir .vword b, .sec--wine .vword b, .dest .vword b, .cta .vword b{ color: var(--gold-light); }
+.sec--noir .vword i, .sec--wine .vword i, .dest .vword i, .cta .vword i{ color: rgba(255,255,255,.78); }
+.cta .vword, .dest .vword{ text-shadow: 0 1px 3px rgba(0,0,0,.6), 0 2px 16px rgba(0,0,0,.6); }
+.split__body > .vword{ margin-bottom: 14px; }
+.srow__body .vword{ margin-top: 18px; }
+.srow__body .vword + .srow__label{ margin-top: 12px; }
+.shead .vword + .label, .cta .vword + .label, .dest .vword + .label{ margin-top: 6px; }
+.cta .vword{ margin-bottom: 10px; }
+
+/* Sanskrit word on image cards */
+.acard__deva{ display: block; margin-bottom: 4px; font-family: var(--f-deva); font-size: 1.55rem; line-height: 1.3; color: var(--gold-light); text-shadow: 0 2px 14px rgba(0,0,0,.6); }
 
 /* process timeline */
 .process{ position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }

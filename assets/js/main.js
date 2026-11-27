@@ -102,8 +102,104 @@
         document.addEventListener('keydown', function(e){ if(e.key === 'Escape') set(false); });
     }
 
+    /* ---------- hero film: timed text, play/pause, sound ---------- */
+    function initHeroFilm(){
+        var hero = document.querySelector('.hero--film');
+        var film = hero && hero.querySelector('.hero__film');
+        if(!film) return;
+        var caps = Array.prototype.slice.call(hero.querySelectorAll('.hcap'));
+        var playBtn = hero.querySelector('[data-film="play"]');
+        var soundBtn = hero.querySelector('[data-film="sound"]');
+        var raf = 0;
+
+        function showAt(t){
+            caps.forEach(function(cap){
+                var on = t >= parseFloat(cap.getAttribute('data-in')) && t < parseFloat(cap.getAttribute('data-out'));
+                cap.classList.toggle('is-on', on);
+            });
+        }
+        function tick(){ showAt(film.currentTime); raf = requestAnimationFrame(tick); }
+        function setPaused(paused){
+            hero.classList.toggle('is-paused', paused);
+            playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+            cancelAnimationFrame(raf);
+            showAt(film.currentTime);
+            if(paused){
+                // a still film keeps one line of text on screen
+                if(!caps.some(function(c){ return c.classList.contains('is-on'); })){ caps[0].classList.add('is-on'); }
+            } else { tick(); }
+        }
+        function setSound(on){
+            film.muted = !on;
+            hero.classList.toggle('has-sound', on);
+            if(on){ hero.classList.remove('sound-blocked'); }
+            soundBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+        }
+
+        film.addEventListener('play', function(){ setPaused(false); });
+        film.addEventListener('timeupdate', function(){ showAt(film.currentTime); });
+        film.addEventListener('seeked', function(){ showAt(film.currentTime); });
+        film.addEventListener('pause', function(){ setPaused(true); });
+        playBtn.addEventListener('click', function(){
+            if(film.paused){ var p = film.play(); if(p && p.catch){ p.catch(function(){}); } } else { film.pause(); }
+        });
+        var userMuted = false;   // the visitor turned the sound off themselves during this visit
+        soundBtn.addEventListener('click', function(){
+            setSound(film.muted);
+            userMuted = film.muted;
+            if(!film.muted && film.paused){ var p = film.play(); if(p && p.catch){ p.catch(function(){}); } }
+        });
+
+        // sound on by default: browsers only allow it once the visitor has interacted with the page,
+        // so if it is blocked the film plays muted and the sound comes on at the first click, tap or key press
+        var unlockEvents = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+        function disarm(){ unlockEvents.forEach(function(n){ document.removeEventListener(n, unlock, true); }); }
+        function unlock(e){
+            if(userMuted){ hero.classList.remove('sound-blocked'); disarm(); return; }
+            if(hero.querySelector('.hero__controls').contains(e.target)){ return; }   // the buttons handle themselves
+            if(film.paused){ setSound(true); disarm(); return; }                    // paused by the visitor: sound ready for when they press play
+            setSound(true);
+            var p = film.play();
+            if(p && p.then){
+                p.then(disarm).catch(function(){ setSound(false); var q = film.play(); if(q && q.catch){ q.catch(function(){}); } });
+            } else { disarm(); }
+        }
+        function startWithSound(){
+            setSound(true);
+            var p = film.play();
+            if(p && p.catch){
+                p.catch(function(){
+                    setSound(false);
+                    hero.classList.add('sound-blocked');
+                    var q = film.play();
+                    if(q && q.catch){ q.catch(function(){ setPaused(true); }); }
+                    unlockEvents.forEach(function(n){ document.addEventListener(n, unlock, true); });
+                });
+            }
+            if(!film.paused){ setPaused(false); }
+        }
+
+        if(reduceMotion){
+            setSound(false); film.removeAttribute('autoplay'); film.pause(); setPaused(true);
+        } else {
+            startWithSound();
+        }
+        // pause the film while the hero is off screen, resume when it returns (if the visitor had it playing)
+        if('IntersectionObserver' in window){
+            var wantPlay = true;
+            playBtn.addEventListener('click', function(){ wantPlay = !film.paused; });
+            new IntersectionObserver(function(entries){
+                entries.forEach(function(e){
+                    if(!e.isIntersecting){ if(!film.paused){ film.pause(); } }
+                    else if(wantPlay && !reduceMotion && film.paused){ var p = film.play(); if(p && p.catch){ p.catch(function(){}); } }
+                });
+            }, { threshold: 0.15 }).observe(hero);
+        }
+    }
+
     /* ---------- hero slider ---------- */
     function initHeroSlider(){
+        initHeroFilm();
         var slides = document.querySelectorAll('.hero__slide');
         if(slides.length < 2) return;
         var i = 0;

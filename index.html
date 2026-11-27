@@ -25,8 +25,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/images/hero/palace-garden.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/images/hero/hero-film-poster.jpg" fetchpriority="high">
 <script>try{if(sessionStorage.getItem('wv-seen'))document.documentElement.className+=' no-loader';sessionStorage.setItem('wv-seen','1')}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
@@ -222,22 +222,33 @@
 <main id="main">
 
 <!-- ================= HERO SLIDER ================= -->
-<section class="hero" aria-label="Introduction">
-    <div class="hero__slide is-active"><img src="assets/images/hero/palace-garden.jpg" alt="Palace garden wedding at dusk with a crystal and white floral installation" fetchpriority="high" width="2400" height="1601"></div>
-    <div class="hero__slide"><img src="assets/images/hero/sheesh-mahal.webp" alt="Sheesh mahal wedding stage with rose walls, silver elephants and a crystal canopy, designed by Wedding Visharad" loading="lazy" width="2200" height="1467"></div>
-    <div class="hero__slide"><img src="assets/images/hero/royal-rose-stage.jpg" alt="Outdoor wedding ceremony aisle lined with pampas grass and gold chairs beneath white drapes and a floral arch" loading="lazy" width="2400" height="1600"></div>
-    <div class="hero__slide"><img src="assets/images/hero/mandap-chandeliers-night.jpg" alt="Floral wedding mandap with crystal chandeliers and ivory thrones in a softly lit hall" loading="lazy" width="2400" height="1600"></div>
+<section class="hero hero--film" aria-label="Wedding Visharad brand film">
+    <div class="hero__video">
+        <video class="hero__film" autoplay muted loop playsinline preload="auto" poster="assets/images/hero/hero-film-poster.jpg" width="1344" height="768" aria-label="Wedding Visharad brand film: a candlelit mandap, a diya lit by hand, and a couple exchanging varmala under a shower of rose petals in a palace garden">
+            <source src="assets/video/hero-film.mp4" type="video/mp4">
+        </video>
+    </div>
     <div class="hero__shade"></div>
 
-    <div class="hero__content">
-        <span class="hero__label hero-in" style="--d:.4s">The Art of Exceptional Weddings</span>
-        <h1 class="display">
-            <span class="hero-in" style="--d:.6s;display:block">Some Weddings Are Celebrated.</span>
-            <em class="hero-in" style="--d:.8s;display:block">Others Become Legendary.</em>
-        </h1>
-        <p class="hero__copy hero-in" style="--d:1s">We bring your vision to life through thoughtful planning, refined design, and exceptional attention to detail, creating celebrations that are as meaningful as they are extraordinary.</p>
-        <div class="btn-row hero-in" style="--d:1.2s">
-            <a class="btn btn--gold" href="contact.html">Begin Your Journey <span class="arr"></span></a>
+    <h1 class="visually-hidden">Wedding Visharad: luxury wedding planning and management in Pune, India and destination weddings</h1>
+
+    <!-- text that plays with the film: each line shows between data-in and data-out (seconds) -->
+    <div class="hero__captions" aria-hidden="true">
+        <div class="hcap" data-in="0.6" data-out="5.4"><p class="hcap__title">Luxury Wedding Planning <em>&amp; Management</em></p></div>
+        <div class="hcap" data-in="6.0" data-out="10.2"><p class="hcap__title">Every Detail, <em>Planned With Mastery.</em></p></div>
+        <div class="hcap" data-in="10.9" data-out="14.0"><p class="hcap__title">Every Ritual, <em>Honoured With Grace.</em></p></div>
+        <div class="hcap" data-in="15.3" data-out="20.8"><p class="hcap__title">Grand Celebrations, <em>Wherever You Celebrate.</em></p></div>
+        <div class="hcap" data-in="21.9" data-out="25.0"><p class="hcap__title">Two Families. <em>One Celebration.</em></p></div>
+        <div class="hcap hcap--brand" data-in="25.6" data-out="28.5"><img src="assets/images/brand/logo-light.png" alt="" width="720" height="294"><p class="hcap__title">Rooted in Tradition. <em>Planned With Mastery.</em></p></div>
+    </div>
+
+    <div class="hero__bar">
+        <div class="hero__controls hero-in" style="--d:.9s">
+            <button type="button" class="hctl" data-film="play" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg></button>
+            <button type="button" class="hctl" data-film="sound" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg><span class="hctl__hint">Tap for sound</span></button>
+        </div>
+        <div class="btn-row hero-in" style="--d:.6s">
+            <a class="btn btn--gold" href="contact.html">Plan Your Wedding <span class="arr"></span></a>
             <a class="btn btn--light" href="case-studies.html">Explore Our Celebrations <span class="arr"></span></a>
         </div>
     </div>
@@ -259,18 +270,18 @@
                 <div class="lux-stack">
                     <figure class="lux-stack__main rv-img"><img src="assets/images/sections/floral-mandap.jpg" alt="Outdoor wedding mandap framed by a pink and white floral arch with gold chiavari chairs set on the lawn" loading="lazy" width="1600" height="2134"></figure>
                     <figure class="lux-stack__accent rv-img"><img src="assets/images/sections/white-floral-arch.jpg" alt="White floral wedding arch with pampas grass and gold chairs beneath ivory drapes" loading="lazy" width="1200" height="1800"></figure>
-                    <span class="lux-stack__tag rv">Bespoke Celebrations</span>
+                    <span class="lux-stack__tag rv">Two Families, One Celebration</span>
                 </div>
             </div>
             <div class="split__body">
                 <div class="shead shead--left" style="margin-bottom:0">
-                    <span class="label rv">Beyond the Ordinary</span>
-                    <h2 class="title" data-split>Every Detail Has a Purpose. <em>Every Celebration Has a Soul.</em></h2>
+                    <span class="label rv">Who We Are</span>
+                    <h2 class="title" data-split>A Wedding Is a <span lang="sa">समागम</span>. <em>A Coming Together.</em></h2>
                     <span class="ornament rv"><i></i></span>
                 </div>
-                <p class="rv">A wedding is more than a gathering. It is a meeting of families, a celebration of heritage, and the beginning of a lifetime together.</p>
-                <p class="rv">At Wedding Visharad, we transform your vision into an experience defined by thoughtful design, seamless coordination, and an uncompromising attention to detail.</p>
-                <p class="rv">From the first conversation to the final farewell, every element is considered, every moment is intentional, and every celebration is distinctly yours.</p>
+                <p class="rv">Two people, two families, and the traditions each of them carries. Wedding Visharad is a wedding planning and management company that brings all of it together, with mastery in every detail.</p>
+                <p class="rv">We plan the rituals, design the celebrations, look after every guest and manage the day on the ground, so your family can be present for every moment.</p>
+                <p class="rv">From an intimate ceremony in Pune to a multi-day destination wedding, every celebration is planned around what matters to you.</p>
                 <div class="stats rv">
                     <div class="stat"><b><span data-count="8">0</span><sup>+</sup></b><span>Years of Experience</span></div>
                     <div class="stat"><b><span data-count="100">0</span><sup>+</sup></b><span>Social Events a Year</span></div>
@@ -285,8 +296,8 @@
 <section class="sec sec--noir">
     <div class="wrap">
         <div class="shead">
-            <span class="label rv">Our Expertise. Your Vision.</span>
-            <h2 class="title" data-split>Extraordinary Celebrations Begin With <em>Exceptional Planning.</em></h2>
+            <span class="label rv">What We Do</span>
+            <h2 class="title" data-split>Complete Wedding Planning <em>&amp; Management.</em></h2>
             <span class="ornament rv"><i></i></span>
         </div>
         <div class="cards-4 cards-4--six" data-stagger="140">
@@ -294,48 +305,54 @@
                 <div class="acard__img"><img src="assets/images/services/planning-management.jpg" alt="Wedding planner with a clipboard overseeing a floral mandap with crystal chandeliers at dusk" loading="lazy" width="1254" height="1254" style="object-position:38% 50%"></div>
                 <span class="acard__num">01</span>
                 <div class="acard__body">
+                    <span class="acard__deva" lang="sa">विशारद</span>
                     <h3>Wedding Planning &amp; Management</h3>
-                    <div class="acard__reveal"><div><p>Every element, thoughtfully orchestrated. Every moment, beautifully executed.</p><span class="acard__more">Explore</span></div></div>
+                    <div class="acard__reveal"><div><p>Budgets, vendors, timelines and on-ground execution, managed by one experienced team.</p><span class="acard__more">Explore</span></div></div>
                 </div>
             </a>
             <a class="acard rv" href="services.html#decor">
                 <div class="acard__img"><img src="assets/images/services/decor-styling.jpg" alt="Candlelit wedding décor with scalloped Rajasthani arches, chandeliers and glowing pillar candles" loading="lazy" width="1333" height="2000"></div>
                 <span class="acard__num">02</span>
                 <div class="acard__body">
+                    <span class="acard__deva" lang="sa">सौभाग्य</span>
                     <h3>Décor &amp; Styling</h3>
-                    <div class="acard__reveal"><div><p>Distinctive settings where architectural elegance meets your personal vision.</p><span class="acard__more">Explore</span></div></div>
+                    <div class="acard__reveal"><div><p>Mandaps, stages and florals designed as beautiful, auspicious beginnings.</p><span class="acard__more">Explore</span></div></div>
                 </div>
             </a>
             <a class="acard rv" href="services.html#destination">
                 <div class="acard__img"><img src="assets/images/services/destination-wedding.jpg" alt="Beachfront wedding gazebo with white columns and lavender-draped chairs facing a turquoise sea" loading="lazy" width="1200" height="1800"></div>
                 <span class="acard__num">03</span>
                 <div class="acard__body">
+                    <span class="acard__deva" lang="sa">समागम</span>
                     <h3>Destination Weddings</h3>
-                    <div class="acard__reveal"><div><p>Remarkable destinations. Extraordinary experiences. Memories without boundaries.</p><span class="acard__more">Explore</span></div></div>
+                    <div class="acard__reveal"><div><p>Your families brought together at the right venue, wherever you choose to celebrate.</p><span class="acard__more">Explore</span></div></div>
                 </div>
             </a>
             <a class="acard rv" href="services.html#hospitality">
                 <div class="acard__img"><img src="assets/images/services/guest-hospitality.jpg" alt="Long reception table with ivory taper candles, crystal glassware and soft florals" loading="lazy" width="1333" height="2000"></div>
                 <span class="acard__num">04</span>
                 <div class="acard__body">
+                    <span class="acard__deva" lang="sa">आतिथ्य</span>
                     <h3>Guest Hospitality</h3>
-                    <div class="acard__reveal"><div><p>Impeccable hospitality that makes every guest feel genuinely valued.</p><span class="acard__more">Explore</span></div></div>
+                    <div class="acard__reveal"><div><p>Every guest received, settled and looked after, from arrival to farewell.</p><span class="acard__more">Explore</span></div></div>
                 </div>
             </a>
             <a class="acard rv" href="services.html#photography">
                 <div class="acard__img"><img src="assets/images/services/photography.jpg" alt="Bride and groom walking down a mirrored aisle lined with roses beneath crystal chandeliers" loading="lazy" width="1200" height="1800"></div>
                 <span class="acard__num">05</span>
                 <div class="acard__body">
+                    <span class="acard__deva" lang="sa">शाश्वत</span>
                     <h3>Wedding Photography</h3>
-                    <div class="acard__reveal"><div><p>Preserving the emotions, details, and fleeting moments that become your legacy.</p><span class="acard__more">Explore</span></div></div>
+                    <div class="acard__reveal"><div><p>The rituals, emotions and quiet moments, preserved for generations.</p><span class="acard__more">Explore</span></div></div>
                 </div>
             </a>
             <a class="acard rv" href="services.html#production">
                 <div class="acard__img"><img src="assets/images/services/event-production.jpg" alt="Wedding stage with dramatic lighting" loading="lazy" width="2000" height="1333"></div>
                 <span class="acard__num">06</span>
                 <div class="acard__body">
+                    <span class="acard__deva" lang="sa">उत्सव</span>
                     <h3>Event Production</h3>
-                    <div class="acard__reveal"><div><p>Precision, atmosphere, and flawless coordination behind every remarkable celebration.</p><span class="acard__more">Explore</span></div></div>
+                    <div class="acard__reveal"><div><p>Sound, light, staging and entertainment that turn every function into a celebration.</p><span class="acard__more">Explore</span></div></div>
                 </div>
             </a>
         </div>
@@ -347,11 +364,10 @@
 <section class="sec sec--pearl">
     <div class="wrap">
         <div class="shead">
-            <span class="label rv">A Collection of Exceptional Celebrations</span>
-            <h2 class="title" data-split>Every Love Story Is Unique. <em>Every Celebration, Unforgettable.</em></h2>
+            <span class="label rv">Real Weddings</span>
+            <h2 class="title" data-split>Real Families. Real Traditions. <em>Remarkable Celebrations.</em></h2>
             <span class="ornament rv"><i></i></span>
-            <p class="lead rv">Every wedding tells a unique story, thoughtfully crafted into an unforgettable celebration.</p>
-            <p class="lead rv">Explore our signature celebrations.</p>
+            <p class="lead rv">A closer look at weddings we have planned, designed and managed, each shaped by its family&rsquo;s customs and taste.</p>
         </div>
         <div class="cs-grid" data-stagger="140">
             <a class="cs-card rv" href="case-sonal-jagtap.html">
@@ -380,26 +396,26 @@
             </div>
             <div class="split__body">
                 <div class="shead shead--left" style="margin-bottom:0">
-                    <span class="label rv">The Difference Is in the Execution</span>
-                    <h2 class="title" data-split>A Refined Vision. Meticulous Planning. <em>An Exceptional Experience.</em></h2>
+                    <span class="label rv">Why Wedding Visharad</span>
+                    <h2 class="title" data-split>Mastery You Can Feel <em>on the Wedding Day.</em></h2>
                     <span class="ornament rv"><i></i></span>
                 </div>
                 <div class="flist" data-stagger="150">
                     <div class="fitem rv">
                         <div class="fitem__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20s-7.2-4.4-9.4-9A5 5 0 0 1 12 6.2 5 5 0 0 1 21.4 11c-2.2 4.6-9.4 9-9.4 9z"/></svg></div>
-                        <div><h3>Personalised by Design</h3><p>Your traditions, preferences, and aspirations shape every decision. Nothing is designed to feel generic.</p></div>
+                        <div><h3>Traditions, Honoured Correctly</h3><p>Pandits, samagri, family protocol and ritual timings arranged well in advance, as your customs require.</p></div>
                     </div>
                     <div class="fitem rv">
                         <div class="fitem__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l2.8 2.8 5.6-6"/></svg></div>
-                        <div><h3>Precision in Every Detail</h3><p>We coordinate the intricate elements of your wedding with care, clarity, and attention to detail.</p></div>
+                        <div><h3>One Team, Every Detail</h3><p>Planning, vendors, budgets and on-ground execution, managed end to end by one experienced team.</p></div>
                     </div>
                     <div class="fitem rv">
                         <div class="fitem__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 3.5h12l3.5 5.5L12 21 2.5 9z"/><path d="M2.5 9h19M9 3.5 12 9l3-5.5M12 21 8.5 9M12 21l3.5-12"/></svg></div>
-                        <div><h3>Elegance Without Compromise</h3><p>We bring together aesthetics, atmosphere, and thoughtful execution to create a cohesive celebration.</p></div>
+                        <div><h3>Every Guest Looked After</h3><p>Arrivals, stays, transport and assistance coordinated, so every guest feels welcomed throughout.</p></div>
                     </div>
                     <div class="fitem rv">
                         <div class="fitem__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2.5l2.4 6.1 6.6.4-5.1 4.2 1.7 6.4L12 16l-5.6 3.6 1.7-6.4L3 9l6.6-.4z"/></svg></div>
-                        <div><h3>Experiences That Endure</h3><p>Our purpose extends beyond the wedding day, to create moments that remain meaningful long after the celebration ends.</p></div>
+                        <div><h3>Moments That Last</h3><p>A calm, well-run day lets your family be present for the moments they will remember forever.</p></div>
                     </div>
                 </div>
             </div>
@@ -412,7 +428,7 @@
     <div class="sec-bgimg"><img src="assets/images/hero/henna-hands.jpg" alt="" loading="lazy" width="2000" height="1333"></div>
     <div class="wrap">
         <div class="shead">
-            <span class="label rv">Trust, Expressed Through Experience</span>
+            <span class="label rv">Kind Words From Our Families</span>
             <h2 class="title" data-split>The Most Meaningful Celebrations <em>Speak for Themselves.</em></h2>
             <span class="ornament rv"><i></i></span>
         </div>
@@ -480,9 +496,10 @@
 <section class="cta">
     <div class="cta__bg"><img src="assets/images/portfolio/apoorva-ajinkya/apoorva-ajinkya-sangeet-06.webp" alt="" loading="lazy" data-parallax="0.12" width="1800" height="1200"></div>
     <div class="cta__inner">
-        <span class="label rv">Your Vision. Our Expertise.</span>
-        <h2 data-split>Let Us Create Something <em>Worth Remembering.</em></h2>
-        <p class="rv">Every extraordinary wedding begins with a vision. Share yours with us, and let us transform it into a celebration defined by meaning, elegance, and exceptional execution.</p>
+        <span class="vword rv"><b lang="sa">शाश्वत</b><i>Eternal</i></span>
+        <span class="label rv">Begin With a Conversation</span>
+        <h2 data-split>Let Us Plan a Wedding <em>Worth Remembering Forever.</em></h2>
+        <p class="rv">Share your dates, your venue and the traditions that matter to your family. We will plan everything around them, with care, precision and warmth.</p>
         <div class="rv"><a class="btn btn--gold" href="contact.html">Plan Your Wedding <span class="arr"></span></a></div>
     </div>
 </section>
@@ -505,6 +522,7 @@
             <h4>Services</h4>
             <ul>
                 <li><a href="services.html#planning">Wedding Planning &amp; Management</a></li>
+                <li><a href="services.html#ceremonies">Ceremonies &amp; Rituals</a></li>
                 <li><a href="services.html#decor">Décor &amp; Styling</a></li>
                 <li><a href="services.html#hospitality">Guest Hospitality</a></li>
                 <li><a href="services.html#destination">Destination Weddings</a></li>
