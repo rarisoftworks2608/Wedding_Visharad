@@ -169,6 +169,7 @@
             var p = film.play();
             if(p && p.catch){
                 p.catch(function(){
+                    // the browser blocks sound until the visitor interacts: play muted, sound comes on at the first click/tap
                     setSound(false);
                     hero.classList.add('sound-blocked');
                     var q = film.play();
