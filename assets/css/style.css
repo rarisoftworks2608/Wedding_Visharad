@@ -884,6 +884,7 @@ body.menu-open .hdr .logo-dark{ opacity: 0; }
 .philo__word--deva{ line-height: 1.4; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--gold-light); }
 .philo .philo__watermark{ color: rgba(194,155,87,.1); top: 22%; }
 .philo__inner--wide{ max-width: 1160px; }
+.philo__roman{ display: block; margin-top: 0; font-family: var(--f-display); font-style: italic; font-size: 1.6rem; letter-spacing: .04em; color: var(--on-dark); }
 .philo__lead{ margin: 22px auto 0; max-width: 620px; color: var(--on-dark-2); font-size: var(--fs-lead); }
 
 /* the seven words (about > philosophy) */
@@ -1428,3 +1429,46 @@ p{ text-wrap: pretty; }
 .crumbs{ flex-wrap: wrap; row-gap: 8px; }
 .crumbs a, .crumbs span{ white-space: nowrap; }
 @media (max-width: 480px){ .cs-facts div, .cs-facts--inline div{ grid-template-columns: 1fr; gap: 2px; } }
+
+/* Sanskrit word woven into a sentence, with its meaning */
+.sk b{ font-family: var(--f-deva); font-weight: 400; font-size: 1.12em; color: var(--gold-deep); }
+.sk i{ font-family: var(--f-display); font-style: italic; font-size: 1.05em; color: var(--gold-deep); }
+.acard .sk b, .acard .sk i{ color: var(--gold-light); }
+
+/* Experiences: the wedding journey, four chapters on one gold rail */
+.journey{ position: relative; }
+.journey__rail{ position: absolute; top: 36px; left: 12.5%; right: 12.5%; height: 1px; background: var(--line); }
+.journey__rail i{ position: absolute; inset: 0; background: var(--gold-grad); transform: scaleX(0); transform-origin: left; transition: transform 2.4s var(--ease-out) .3s; }
+.journey__rail.in i{ transform: scaleX(1); }
+.journey__steps{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 2.2vw, 30px); align-items: stretch; }
+.jstep{ position: relative; display: flex; flex-direction: column; }
+.jstep__num{
+    position: relative; z-index: 1; width: 72px; height: 72px; margin: 0 auto 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--pearl); border: 1px solid var(--gold); box-shadow: 0 0 0 8px var(--pearl);
+    font-family: var(--f-display); font-style: italic; font-weight: 500; font-size: 1.6rem; color: var(--gold-deep);
+    font-variant-numeric: lining-nums; transition: background .5s var(--ease), color .5s var(--ease);
+}
+.jstep__card{ flex: 1; display: flex; flex-direction: column; background: #fff; box-shadow: var(--shadow-card); transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out); }
+.jstep__img{ position: relative; aspect-ratio: 4/5; overflow: hidden; }
+.jstep__img::after{ content: ''; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.55); pointer-events: none; }
+.jstep__img img{ width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease-out); }
+.jstep__body{ position: relative; flex: 1; padding: 30px clamp(20px, 2vw, 28px) 34px; border-top: 2px solid var(--gold); }
+.jstep__label{ display: block; font-family: var(--f-accent); font-size: var(--fs-micro); font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-deep); }
+.jstep__body h3{ margin-top: 12px; font-size: clamp(1.35rem, 1.6vw, 1.55rem); line-height: 1.18; }
+.jstep__body p{ margin-top: 14px; font-size: var(--fs-small); line-height: 1.7; color: var(--muted); }
+.jstep__body p + p{ margin-top: 10px; }
+.jstep:hover .jstep__num{ background: var(--gold); color: #fff; }
+.jstep:hover .jstep__card{ transform: translateY(-8px); box-shadow: var(--shadow-lift); }
+.jstep:hover .jstep__img img{ transform: scale(1.06); }
+@media (max-width: 1080px){
+    .journey__rail{ display: none; }
+    .journey__steps{ grid-template-columns: repeat(2, 1fr); gap: 56px 28px; max-width: 760px; margin: 0 auto; }
+    .jstep__num{ margin-bottom: 24px; }
+    .jstep__img{ aspect-ratio: 4/3; }
+}
+@media (max-width: 600px){
+    .journey__steps{ grid-template-columns: 1fr; gap: 48px; max-width: 460px; }
+    .jstep__num{ width: 60px; height: 60px; font-size: 1.35rem; margin-bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce){ .jstep__card, .jstep__img img{ transition: none; } }
