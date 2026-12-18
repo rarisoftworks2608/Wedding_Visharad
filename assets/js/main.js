@@ -468,7 +468,7 @@
                 })
                 .catch(function(){
                     status.className = 'fstatus err';
-                    status.textContent = 'Something went wrong. Please call or WhatsApp us on +91 91127 74665.';
+                    status.textContent = 'We would love to hear from you directly. Please call or WhatsApp us on +91 91127 74665.';
                 })
                 .finally(function(){ btn.disabled = false; btn.innerHTML = label; });
         });
