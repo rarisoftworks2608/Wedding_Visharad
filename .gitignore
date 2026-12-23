@@ -1,0 +1,9 @@
+# Raw source media (originals live in OneDrive; the site uses the optimised .webp copies)
+assets/images/portfolio/kartik-issy(orchid)/
+assets/images/portfolio/Aishvarya-viraj/
+*.MOV
+*.mov
+*.DNG
+*.dng
+*.HEIC
+*.heic
